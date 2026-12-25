@@ -56,18 +56,17 @@ button.dev{appearance:none;font:inherit;padding:8px 14px;cursor:pointer;width:mi
 .sc{position:absolute;z-index:3;left:54%;right:var(--pad);top:47%;transform:translateY(-50%);visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}.sc.now{visibility:visible;opacity:1;transition-delay:.12s}.sc[data-pose=phone]{left:68%}
 .sc h2{font-weight:300;font-size:clamp(28px,3vw,54px);line-height:1.16;letter-spacing:-.06em}.sc[data-pose=phone] h2{font-size:clamp(26px,2.5vw,46px)}.sc.long h2{font-size:clamp(24px,2.35vw,42px);line-height:1.25}
 .sc h2 .wm>span{transition-duration:.6s;transition-delay:calc(.15s + var(--i)*45ms)}.sc.now .wm>span{transform:none}
-.sc .p{color:var(--mid);font-size:17px;max-width:31em;margin-top:18px}.sc .p,.sc .tl,.sc .mini,.sc .vb,.sc .cards{opacity:0;transform:translateY(12px)}.sc.now .p,.sc.now .tl,.sc.now .mini,.sc.now .vb,.sc.now .cards{opacity:1;transform:none;transition:opacity .5s .5s,transform .6s .5s var(--ease)}
+.sc .p{color:var(--mid);font-size:17px;max-width:31em;margin-top:18px}.sc .p,.sc .tl,.sc .mini,.sc .cards{opacity:0;transform:translateY(12px)}.sc.now .p,.sc.now .tl,.sc.now .mini,.sc.now .cards{opacity:1;transform:none;transition:opacity .5s .5s,transform .6s .5s var(--ease)}
 .sc .tl{font-weight:500;margin-top:10px}
 .sc h2.wt{display:flex;align-items:center;white-space:pre;font-size:3.75vw;line-height:1.2;letter-spacing:-.07em}.wt .pic{height:3.1vw;width:0;margin:0;border-radius:9px;overflow:hidden;display:flex;justify-content:center;transition:width .7s .25s var(--ease),margin .7s .25s var(--ease)}.wt .pic svg{height:100%;aspect-ratio:1.6;flex:none}.sc.now .wt .pic{width:4.9vw;margin:0 .6vw}
 .mini{display:block;width:min(300px,70vw);height:auto;margin-bottom:22px}.mini *{transform-box:fill-box}
 .now .gw{animation:gw .7s calc(.5s + var(--n)*.13s) both var(--ease);transform-origin:0 50%}@keyframes gw{from{transform:scaleX(0)}}.now .gh{animation:gh .8s calc(.5s + var(--n)*.1s) both var(--ease);transform-origin:50% 100%}@keyframes gh{from{transform:scaleY(0)}}
 .now .tk{animation:tk .5s calc(.8s + var(--n)*.25s) both}@keyframes tk{from{opacity:0;transform:scale(.3)}}.now .mv1{animation:mv1 3.6s .8s infinite var(--ease)}@keyframes mv1{0%,15%{transform:none}40%,55%{transform:translateX(100px)}80%,100%{transform:translateX(200px)}}.now .sp{animation:sp 5s linear infinite;transform-origin:50% 50%}@keyframes sp{to{transform:rotate(1turn)}}
-.vb{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:22px;padding:6px 18px 6px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);font:500 15px Geist,sans-serif;text-align:left;cursor:pointer}.vb:hover{border-color:var(--blue)}.vb .wv{margin:0}.vb b{display:block;font-weight:500}.vb small{color:var(--mid);font-size:13px}
 .ctl{position:absolute;z-index:6;right:var(--pad);bottom:22px;display:flex;align-items:center;gap:8px;transition:bottom .5s var(--ease)}#story[data-scene="0"] .ctl{bottom:calc(16vw + 20px)}
-@media(min-width:821px){.ctl{padding:6px;border-radius:16px;background:color-mix(in srgb,var(--bg) 82%,transparent)}}.ctl>button{min-width:44px;height:44px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);font:500 14px Geist,sans-serif;cursor:pointer}.ctl>button:hover{border-color:var(--blue)}.ctl .nar{display:flex;align-items:center;gap:8px;padding:0 13px}.nar i{width:8px;height:8px;border-radius:50%;background:var(--dim)}.nar[aria-pressed=true] i{background:var(--blue)}
+@media(min-width:821px){.ctl{padding:6px;border-radius:16px;background:color-mix(in srgb,var(--bg) 82%,transparent)}}.ctl>button{min-width:44px;height:44px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);font:500 14px Geist,sans-serif;cursor:pointer}.ctl>button:hover{border-color:var(--blue)}
 .dots{display:flex}.dots button{width:18px;height:44px;border:0;padding:0;background:none;cursor:pointer}.dots button::before{content:"";display:block;width:6px;height:6px;margin:auto;border-radius:3px;background:var(--dim);transition:height .3s,background .3s}.dots [aria-current]::before{height:20px;background:var(--blue)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}.cards a{text-decoration:none;font-weight:500;font-size:15px;line-height:1.3}.cards img{width:100%;aspect-ratio:1.35;object-fit:cover;object-position:top;border-radius:8px;margin-bottom:9px;transition:transform .4s var(--ease)}.cards a:hover img{transform:translateY(-5px)}
-@media(max-width:820px){#story .hello{left:auto;right:var(--pad);top:216px;width:148px;min-height:96px;padding:6px 8px}.sc,.sc[data-pose=phone]{left:var(--pad);top:112px;transform:none}.sc h2,.sc[data-pose=phone] h2{font-size:27px}.sc.long h2{font-size:21px}.sc .p{font-size:15.5px;margin-top:12px;line-height:1.45}.sc h2.wt{font-size:7.9vw}.wt .pic{height:7vw}.sc.now .wt .pic{width:10vw;margin:0 1vw}.mini{width:150px;margin-bottom:10px}.vb{margin-top:12px}.sc .tl{margin-top:6px;font-size:15px}#story[data-scene="0"] .ctl{opacity:0;visibility:hidden}.ctl{left:var(--pad);justify-content:space-between;bottom:14px}.dots{flex:1;justify-content:center;background:var(--bg);border-radius:10px;height:44px}.dots button{width:14px}.nar span{display:none}.ctl .nar::after{content:"Voice"}.cards{margin-top:14px;gap:8px}.cards a{font-size:13px}}
+@media(max-width:820px){#story .hello{left:auto;right:var(--pad);top:216px;width:148px;min-height:96px;padding:6px 8px}.sc,.sc[data-pose=phone]{left:var(--pad);top:112px;transform:none}.sc h2,.sc[data-pose=phone] h2{font-size:27px}.sc.long h2{font-size:21px}.sc .p{font-size:15.5px;margin-top:12px;line-height:1.45}.sc h2.wt{font-size:7.9vw}.wt .pic{height:7vw}.sc.now .wt .pic{width:10vw;margin:0 1vw}.mini{width:150px;margin-bottom:10px}.sc .tl{margin-top:6px;font-size:15px}#story[data-scene="0"] .ctl{opacity:0;visibility:hidden}.ctl{left:var(--pad);justify-content:space-between;bottom:14px}.dots{flex:1;justify-content:center;background:var(--bg);border-radius:10px;height:44px}.dots button{width:14px}.cards{margin-top:14px;gap:8px}.cards a{font-size:13px}}
 @media(max-width:820px) and (max-height:700px){#story .hello{top:184px;min-height:84px}.mini{display:none}.sc .p{font-size:14.5px}}
 .foot{-webkit-mask:linear-gradient(#000 66%,#0003 100%);mask:linear-gradient(#000 66%,#0003 100%);opacity:0;transform:translateY(20%);transition:transform .95s var(--ease),opacity .55s}.in .foot{opacity:1;transform:none}.fd{left:63%;top:48%;z-index:3}@media(max-width:820px){.stage .fd{left:var(--pad);top:auto;bottom:calc(17vw + 30px)}}
 .name{position:absolute;z-index:4;left:var(--pad);right:var(--pad);bottom:clamp(8px,2.6vh,28px);display:flex;justify-content:space-between;font-family:var(--mono);font-size:calc((100vw - 2*var(--pad))/6);line-height:.95;font-weight:200;user-select:none;pointer-events:none}
@@ -86,7 +85,7 @@ button.dev{appearance:none;font:inherit;padding:8px 14px;cursor:pointer;width:mi
   <div class="r zero" data-links></div>
   <button class="dev hello zero" type="button"><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b></b><small></small></button></div>
   <div id="scs"></div>
-  <div class="ctl"><button class="prev" type="button" aria-label="Previous scene">←</button><div class="dots"></div><button class="next" type="button" aria-label="Next scene">→</button><button class="nar" type="button" aria-pressed="false" aria-label="Narration in my recorded voice"><i></i><span>Narration off</span></button></div>
+  <div class="ctl"><button class="prev" type="button" aria-label="Previous scene">←</button><div class="dots"></div><button class="next" type="button" aria-label="Next scene">→</button></div>
   <div class="name" role="img" aria-label="Hana Abdulla"></div>
  </div></div>
 
@@ -161,10 +160,8 @@ details{transition:opacity .3s}.rs summary{list-style:none;cursor:pointer}.rs su
 .send{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:30px;color:var(--mid);font-size:15px}.send button.t{background:none;border:0;padding:0;min-height:44px;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 #v-contact .av{left:38%;width:62%;opacity:0;transform:translateY(24%);transition:transform .95s .75s var(--ease),opacity .5s .75s}#v-contact.in .av{opacity:1;transform:none}
 .soc{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:14px}.soc a{display:inline-flex;min-height:44px;align-items:center;font-weight:500}
-.cpl{position:absolute;z-index:4;right:var(--pad);bottom:26px;width:min(400px,40%);display:grid;grid-template-columns:48px minmax(0,1fr) auto 44px;align-items:center;gap:6px 12px;padding:12px 14px;border-radius:14px;border:1px solid #ffffff2b;background:#0c0c0df2;color:#eeece8}
-.cpl button{width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}.cpl svg{width:22px;height:22px}.cpl .pp{width:48px;height:48px;background:#eeece8;color:#171717}.pa{display:none}[data-state=playing] .pa{display:inline}[data-state=playing] .pl{display:none}
-.wf{display:flex;align-items:center;gap:2px;height:34px}.wf i{flex:1;border-radius:2px;background:#5a5b60}.wf i.on{background:#84a9ea}.tm{font-size:13px;color:#a9a8ac;font-variant-numeric:tabular-nums}.cp{grid-column:1/-1;font-size:15px;color:#d5d3cf}
-@media(max-width:820px){.let{max-width:none;padding:128px var(--pad) 0}.let .row1{font-size:min(23px,5.6vw)}#v-contact{padding-bottom:0}#v-contact .av{position:relative;display:block;inset:auto;left:0;width:100%;height:430px;margin-top:6px}.cpl{left:var(--pad);width:auto;bottom:16px}}
+.bub{position:absolute;z-index:4;right:var(--pad);top:clamp(96px,15vh,150px);padding:11px 18px;border:1px solid var(--rule);border-radius:16px 16px 4px 16px;background:var(--bg);font:300 clamp(17px,1.45vw,24px)/1.35 var(--mono);letter-spacing:-.05em;transform-origin:100% 100%}.bub.new{animation:bub .45s var(--ease)}@keyframes bub{from{opacity:0;transform:translateY(8px) scale(.94)}}
+@media(max-width:820px){.let{max-width:none;padding:128px var(--pad) 0}.let .row1{font-size:min(23px,5.6vw)}#v-contact{padding-bottom:0}#v-contact .av{position:relative;display:block;inset:auto;left:0;width:100%;height:430px;margin-top:6px}.bub{top:auto;bottom:376px}}
 </style>
 <section class="view" id="v-contact" data-in>
  <form class="let" id="let" autocomplete="on">
@@ -178,7 +175,7 @@ details{transition:opacity .3s}.rs summary{list-style:none;cursor:pointer}.rs su
   <div class="soc"><a href="mailto:hanaabdulla12345@gmail.com">hanaabdulla12345@gmail.com</a><a href="https://www.linkedin.com/in/hana--abdulla/">LinkedIn</a></div>
  </form>
  <canvas class="av" id="av-contact" role="img" aria-label="Animated avatar of Hana, waving"></canvas>
- <div class="cpl"><button class="pp" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pl" d="M8 5v14l11-7z"/><path class="pa" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><div class="wf" aria-hidden="true"></div><span class="tm"></span><button class="rp" type="button" aria-label="Replay from the start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></svg></button><p class="cp"></p></div>
+ <p class="bub" id="bub" aria-live="polite"></p>
 </section>
 </main>
 
@@ -220,17 +217,17 @@ const mini={
  data:`<svg class="mini" viewBox="0 0 300 96" aria-hidden="true"><g fill="var(--blue)">${[34,52,44,66,58,88].map((h,i)=>`<rect class="gh" style="--n:${i}" x="${i*38}" y="${94-h}" width="26" height="${h}" rx="5" opacity="${.4+i*.12}"/>`).join('')}</g></svg>`,
  ops:`<svg class="mini" viewBox="0 0 300 96" aria-hidden="true">${['Plan','Build','Deliver'].map((t,i)=>`<g transform="translate(${i*100} 0)"><rect width="90" height="94" rx="9" fill="none" stroke="var(--rule)"/><text x="10" y="20" fill="var(--mid)" font-size="14">${t}</text></g>`).join('')}<rect class="mv1" x="9" y="32" width="72" height="24" rx="6" fill="var(--blue)"/><rect x="109" y="62" width="72" height="24" rx="6" fill="var(--blue)" opacity=".3"/></svg>`,
  loop:`<svg class="mini" viewBox="0 0 300 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="none" stroke="var(--rule)" stroke-width="3"/><g class="sp"><circle cx="48" cy="48" r="40" fill="none" stroke="none"/><path d="M48 8a40 40 0 0 1 40 40" fill="none" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/><circle cx="88" cy="48" r="6" fill="var(--blue)"/></g><g fill="var(--ink)" font-size="16"><text x="112" y="32">Ask</text><text x="112" y="55">Improve</text><text x="112" y="78">Release</text></g></svg>`};
-// the story: pose = avatar drawing, small = the one that fits a phone, slot = its place in voices.js
+// the story: pose = avatar drawing, small = the one that fits a phone
 const area=(i,o)=>({name:W[i][0]+W[i][1],title:W[i],p:W[i][3]+'.',tl:W[i][2],...o});
 const SC=[
- {name:'What I build',pose:'present',small:'close',slot:'solutions',h:'I build solutions for businesses.',p:"As a Business Analyst at NewAgeSys Solutions, I turn what a client needs into requirements that a team can build."},
- {name:'Technology and business',pose:'phone',small:'arms',slot:'connect',h:'I connect technology with business needs.',p:'I spent two years building mobile apps before I moved into analysis, so I can talk to both sides.'},
- {name:'Data into insight',pose:'data',slot:'data',h:'I turn data into meaningful insights.',p:'In my healthcare project, I cleaned and analysed 55,500 records using SQL and Python.'},
- {name:'Business problems',pose:'close',slot:'problems',long:1,h:'I understand business problems, analyse requirements and help create practical solutions.',p:'That means stakeholder meetings, functional requirements and user stories, then working with developers and QA until delivery.'},
- {name:'Ideas to implementation',pose:'point',slot:'ideas',long:1,h:'From ideas to implementation, I enjoy making things work better.',p:'Merchantora went from competitor research to a live website. Kerala Grocery is my own product, and people can use it today.'},
- area(2,{pose:'tech',small:'point',slot:'technology',mini:mini.tech}),area(0,{pose:'ba',small:'data',slot:'analysis',mini:mini.ba}),area(1,{pose:'data',slot:'analytics',mini:mini.data}),area(3,{pose:'arms',slot:'operations',mini:mini.ops}),area(5,{pose:'point',slot:'process',mini:mini.loop}),
- {name:'Projects',pose:'arms',slot:'projects',h:"A few things I've worked on.",cards:1}];
-$('#scs').innerHTML=SC.map(c=>`<div class="sc${c.long?' long':''}" data-pose="${c.pose}" ${c.small?`data-small="${c.small}"`:''} data-name="${c.name}" data-slot="${c.slot}">${c.mini||''}${c.title?`<h2 class="m wt" aria-label="${c.name}"><span>${c.title[0]}</span><span class="pic">${c.title[4].replace(/(id="|#)([gh])(\d)/g,'$1s$2$3')}</span><span>${c.title[1]}</span></h2>`:`<h2 class="m">${c.h.split(' ').map((q,j)=>`<span class="wm" style="--i:${j}"><span>${q}</span></span>`).join(' ')}</h2>`}${c.tl?`<p class="tl">${c.tl}</p>`:''}${c.p?`<p class="p">${c.p}</p>`:''}${c.cards?`<div class="cards">${[2,0,1].map(i=>`<a href="#${P[i].id}"><img src="${P[i].img}" alt="">${P[i].n}</a>`).join('')}</div>`:''}${VOICE_SLOTS[c.slot]?`<button class="vb" type="button"><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><b></b><small></small></span></button>`:''}</div>`).join('');
+ {name:'What I build',pose:'present',small:'close',h:'I build solutions for businesses.',p:"As a Business Analyst at NewAgeSys Solutions, I turn what a client needs into requirements that a team can build."},
+ {name:'Technology and business',pose:'phone',small:'arms',h:'I connect technology with business needs.',p:'I spent two years building mobile apps before I moved into analysis, so I can talk to both sides.'},
+ {name:'Data into insight',pose:'data',h:'I turn data into meaningful insights.',p:'In my healthcare project, I cleaned and analysed 55,500 records using SQL and Python.'},
+ {name:'Business problems',pose:'close',long:1,h:'I understand business problems, analyse requirements and help create practical solutions.',p:'That means stakeholder meetings, functional requirements and user stories, then working with developers and QA until delivery.'},
+ {name:'Ideas to implementation',pose:'point',long:1,h:'From ideas to implementation, I enjoy making things work better.',p:'Merchantora went from competitor research to a live website. Kerala Grocery is my own product, and people can use it today.'},
+ area(2,{pose:'tech',small:'point',mini:mini.tech}),area(0,{pose:'ba',small:'data',mini:mini.ba}),area(1,{pose:'data',mini:mini.data}),area(3,{pose:'arms',mini:mini.ops}),area(5,{pose:'point',mini:mini.loop}),
+ {name:'Projects',pose:'arms',h:"A few things I've worked on.",cards:1}];
+$('#scs').innerHTML=SC.map(c=>`<div class="sc${c.long?' long':''}" data-pose="${c.pose}" ${c.small?`data-small="${c.small}"`:''} data-name="${c.name}">${c.mini||''}${c.title?`<h2 class="m wt" aria-label="${c.name}"><span>${c.title[0]}</span><span class="pic">${c.title[4].replace(/(id="|#)([gh])(\d)/g,'$1s$2$3')}</span><span>${c.title[1]}</span></h2>`:`<h2 class="m">${c.h.split(' ').map((q,j)=>`<span class="wm" style="--i:${j}"><span>${q}</span></span>`).join(' ')}</h2>`}${c.tl?`<p class="tl">${c.tl}</p>`:''}${c.p?`<p class="p">${c.p}</p>`:''}${c.cards?`<div class="cards">${[2,0,1].map(i=>`<a href="#${P[i].id}"><img src="${P[i].img}" alt="">${P[i].n}</a>`).join('')}</div>`:''}</div>`).join('');
 const S5=[['Frame','Frame the problem','Understand what is being asked and define the objective.'],['Structure','Break it down','Split the problem into clear areas that do not overlap.'],['Analyse','Find the evidence','Use data, research, market evidence and what stakeholders say.'],['Synthesise','Find what matters','Pick out the few insights that change the decision.'],['Recommend','Make the call','Turn those insights into practical actions.']];
 const A=[
  {n:'Bumble',t:'Independent analysis',line:'The issue may be positioning more than execution. A better funnel only keeps people who already chose Bumble.',sub:'Why has it struggled despite steady product investment? I looked at the post-signup funnel, the business model and what sets the brand apart.',
@@ -274,11 +271,8 @@ const leadScene=new AvatarScene($('#av-story'),(w,h,pose)=>story.dataset.scene==
 leadScene.screen=['Business needs','+ technology'];avatars.push(leadScene);
 const greeter=new AvatarScene($('#av-contact'),(w,h)=>wideScreen()?{x:w*.6,y:h*.36,g:Math.min(h*.42,w*.42)}:{x:w*.55,y:h*.3,g:Math.min(w*.4,180)}),host=new AvatarController(greeter);avatars.push(greeter);
 $$('.foot').forEach(c=>{const v=new AvatarScene(c,heroAt);avatars.push(v);new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){v.show('close');o.disconnect()}},{rootMargin:'600px'}).observe(c)});
-const voice=new VoiceNarration();
-new VoiceButton($('.hello'),voice,{idle:'Say hello',note:'Hear my voice',slot:'hello',again:'helloAgain',who:()=>lead});
-$$('.vb').forEach(b=>b.closest('.sc').voiceButton=new VoiceButton(b,voice,{idle:'Listen',note:'My recorded voice',slot:b.closest('.sc').dataset.slot,who:()=>lead}));
-$('#story [data-pose=wave]').voiceButton={play:()=>$('.hello').dataset.state!='playing'&&$('.hello').click()};
-const player=new ContactAudioPlayer($('.cpl'),voice,host),tale=new ScrollStory(story,lead,voice);
+// one greeting, one recording, hero only: everything else on the page is silent
+const voice=new Greeting(GREETING,lead),tale=new ScrollStory(story,lead,voice);new HelloButton($('.hello'),voice);new ContactScene($('#let'),$('#bub'),host);
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 function frame(t){
  if(mouse){px+=((mx/innerWidth-.5)-px)*.07;py+=((my/innerHeight-.5)-py)*.07}
@@ -338,7 +332,7 @@ mode.addEventListener('click',()=>{const m=document.documentElement.dataset.mode
 // ---- letter ----
 const F=['name','org','what','when','mail'].map(k=>$('#f-'+k));
 const letter=()=>{const[n,o,w,t,m]=F.map(e=>e.value.trim());return `Hi Hana,\n\nI'm ${n||'...'}${o?` and I work at ${o}`:''}. I'd like to discuss ${w||'something'}${t?` and hope to talk ${t}`:''}.\n\n${m?`Write back to ${m}.\n\n`:''}${n}`};
-const fit=()=>{F.forEach(e=>e.style.width=`calc(${Math.max(3,(e.value||e.placeholder).length)} * .555em + 14px)`);const n=F[0].value.trim().split(' ')[0];player.greeting=n?`Hi, ${n.slice(0,14)}!`:'';if(player.state!='playing'&&player.state!='paused')player.show(player.state=='loading'?'idle':player.state);$('#send').href=`mailto:${MAIL}?subject=${encodeURIComponent('Hello from your portfolio')}&body=${encodeURIComponent(letter())}`};
+const fit=()=>{F.forEach(e=>e.style.width=`calc(${Math.max(3,(e.value||e.placeholder).length)} * .555em + 14px)`);$('#send').href=`mailto:${MAIL}?subject=${encodeURIComponent('Hello from your portfolio')}&body=${encodeURIComponent(letter())}`};
 F.forEach(e=>e.addEventListener('input',fit));fit();$('#let').addEventListener('submit',e=>e.preventDefault());
 const note=$('#note'),say=t=>note.textContent=t||'Opens your email app';say();F[0].addEventListener('input',()=>{F[0].classList.remove('bad');say()});
 $('#send').addEventListener('click',e=>{if(F[0].value.trim())return;e.preventDefault();F[0].classList.add('bad');say('I still need your name.');F[0].focus()});
@@ -347,7 +341,7 @@ $('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await 
 route(true);tale.read();
 // she walks in on a fresh visit to the top of the page; anywhere else she is simply there
 if(now=='home'&&tale.i==0&&scrollY<80)lead.enter('wave').then(()=>tale.i&&lead.present(tale.scenes[tale.i].dataset.pose));else lead.present(tale.scenes[Math.max(0,tale.i)].dataset.pose);
-setTimeout(()=>Object.values(VOICE_SLOTS).filter(Boolean).forEach(v=>voice.load(v).catch(()=>{})),4000);
+setTimeout(()=>voice.load().catch(()=>{}),4000);
 requestAnimationFrame(frame);
 }</script>
 </body></html>
