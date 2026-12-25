@@ -12,10 +12,17 @@ const AvatarExpressions = {"wave":{"w":848,"h":912,"g":400,"eyes":[[375,356,56,4
 "arms":{"w":560,"h":800,"g":253,"eyes":[[202,237,38,29,-8],[317,198,27,27,-14]],"lid":["#e6926d","#faa47d"],"mouth":[286,284,98,-19.0],"face":[186,190,206]},
 "close":{"w":832,"h":840,"g":323,"eyes":[[262,297,48,36,-6],[411,263,39,35,-16]],"lid":["#ee996e","#f7a179"],"mouth":[359,370,122,-14.3],"face":[235,254,254]}};
 
+// WalkSheet: 24 frames of 288 x 633. eye = point between her eyes in frame 0, g = width of her glasses,
+// sway = how far her head moves from there in each frame.
+const WalkSheet = { w: 288, h: 633, n: 24, eye: [152, 95.5], g: 84.5, top: 25, foot: 609, sway: [[0,0],[2.25,-1.25],[4,-2.25],[5.75,-3.25],[7,-4],[8,-4.5],[8.25,-4.75],[8,-4.5],[7,-4],[5.75,-3.25],[4,-2.25],[2,-1.25],[0,0],[-2.25,-1.25],[-4,-2.75],[-5.75,-3.75],[-7.25,-4.5],[-8,-5],[-8.25,-5.25],[-8,-5],[-7.25,-4.5],[-5.75,-3.75],[-4,-2.75],[-2.25,-1.25]] };
+// WalkTiming, in seconds: walk up, settle, move in to the close-up, raise the hand
+const WalkTiming = { walk: 2.6, settle: .34, close: 1.15, hand: .55, from: .5, strides: 2.42 };
+
 /** AvatarScene: one canvas that draws a pose, blinks, waves, speaks and walks. */
 class AvatarScene {
-  constructor(canvas, place) {
-    this.c = canvas; this.x = canvas.getContext('2d'); this.place = place; // place(w,h) -> {x,y,g}: face centre and glasses width
+  constructor(canvas, place, lane) {
+    this.c = canvas; this.x = canvas.getContext('2d'); this.place = place; // place(w,h) -> {x,y,g,floor,soft}: face centre, glasses width, and where the drawing fades out
+    this.lane = lane; // lane(w,h) -> {x,top,foot}: the clear space she walks in
     this.calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.pose = null; this.prev = null; this.fade = 1; this.at = null; this.look = { x: 0, y: 0 };
     this.lid = 0; this.nextBlink = 1.5; this.voice = null; this.talk = 0; this.waveT = -9; this.walkT = null; this.visible = true; this.screen = null; this.imgs = {};
@@ -37,31 +44,35 @@ class AvatarScene {
   wave() { this.waveT = performance.now() / 1000; }
   walkIn() { // resolves when she has arrived
     if (this.calm) return Promise.resolve();
-    return Promise.race([AvatarScene.load('av-walk.webp'), new Promise((_, no) => setTimeout(no, 4000))]).then(i => new Promise(ok => { this.sheet = i; this.walkT = performance.now() / 1000; this.arrived = ok; })).catch(() => {});
+    return Promise.race([AvatarScene.load('av-walk.webp'), new Promise((_, no) => setTimeout(no, 4000))]).then(i => new Promise(ok => { this.sheet = i; this.walkT = performance.now() / 1000; this.push = null; this.arrived = ok; })).catch(() => {});
   }
+  hurry() { if (this.walkT != null && !this.push) this.rush = true; } // skip the rest of the walk, not the transition
   draw(t) {
     const { x, w, h, d } = this, dt = Math.min(.05, t - (this.last || t)); this.last = t;
     x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); if (!w) return;
-    const T = this.place(w, h, this.pose); if (!this.at) this.at = { ...T }; const k = this.calm ? 1 : 1 - Math.exp(-dt * 7); for (const q in T) this.at[q] += (T[q] - this.at[q]) * k;
+    const T = { floor: h + 2, soft: 0, ...this.place(w, h, this.pose) }; if (!this.at) this.at = { ...T }; const k = this.calm ? 1 : 1 - Math.exp(-dt * 7); for (const q in T) this.at[q] += (T[q] - this.at[q]) * k;
+    const v = this.voice && this.voice(); this.talk += ((v ? 1 : 0) - this.talk) * Math.min(1, dt * 16); this.mouth = v || this.mouth;
     if (this.walkT != null) { this.stride(t, T); return; }
     if (!this.pose) return;
     this.fade = Math.min(1, this.fade + dt / .24); if (this.fade == 1) this.prev = null;
     if (!this.calm) { if (t > this.nextBlink) { this.blinkT = t; this.nextBlink = t + (Math.random() < .15 ? .32 : 2.4 + Math.random() * 3.8); } const b = t - (this.blinkT ?? -9); this.lid = b < .07 ? b / .07 : b < .12 ? 1 : b < .26 ? 1 - (b - .12) / .14 : 0; }
-    const v = this.voice && this.voice(); this.talk += ((v ? 1 : 0) - this.talk) * Math.min(1, dt * 16); this.mouth = v || this.mouth;
     const e = 1 - Math.pow(1 - this.fade, 3), pop = Math.sin(Math.min(1, this.fade) * Math.PI) * .012;
     if (this.prev) this.figure(this.prev, t, this.fade < .55 ? 1 : 1 - (this.fade - .55) / .45, 0, 0);
     this.figure(this.pose, t, this.prev ? Math.min(1, this.fade / .55) : 1, (1 - e) * 16, pop);
+    this.trim(this.at.floor, this.at.soft);
   }
-  figure(name, t, alpha, dy, pop) {
-    const { x, at } = this, p = AvatarExpressions[name], im = this.imgs[name], s = at.g / p.g * (1 + pop), fx = (p.eyes[0][0] + p.eyes[1][0]) / 2, fy = (p.eyes[0][1] + p.eyes[1][1]) / 2;
-    const live = this.calm ? 0 : 1, nod = this.talk * live * Math.sin(t * 5.2) * .35, y = Math.max(at.y, this.h - (p.h - fy) * s + 1); // never let the cut edge of the drawing show
+  // fade her out above the floor line, so nothing below it is ever covered
+  trim(floor, soft) { const { x, w, h } = this; if (floor > h) return; x.globalCompositeOperation = 'destination-out'; const g = x.createLinearGradient(0, floor - Math.max(1, soft), 0, floor); g.addColorStop(0, '#0000'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, floor - soft, w, h); x.globalCompositeOperation = 'source-over'; }
+  figure(name, t, alpha, dy, pop, at = this.at, hand = 1) {
+    const { x } = this, free = at != this.at, p = AvatarExpressions[name], im = this.imgs[name], s = at.g / p.g * (1 + pop), fx = (p.eyes[0][0] + p.eyes[1][0]) / 2, fy = (p.eyes[0][1] + p.eyes[1][1]) / 2;
+    const live = this.calm ? 0 : 1, nod = this.talk * live * Math.sin(t * 5.2) * .35, y = free ? at.y : Math.max(at.y, Math.min(at.floor, this.h) - (p.h - fy) * s + 1); // never let the cut edge of the drawing show
     x.save(); x.globalAlpha = Math.max(0, alpha); x.translate(at.x + this.look.x * 16 * live, y + dy + this.look.y * 6 * live);
     // breathe and lean from the waist
     const base = (p.h - fy) * s; x.translate(0, base); x.rotate((Math.sin(t * .9) * .35 + this.look.x * 1.2 + nod) * live * Math.PI / 180); x.scale(1, 1 + Math.sin(t * 1.7) * .004 * live); x.translate(0, -base);
     x.scale(s, s); x.translate(-fx, -fy); x.drawImage(im[0], 0, 0);
     if (this.talk > .02 && this.mouth) { const a = x.globalAlpha; x.globalAlpha = a * this.talk; x.drawImage(im[1], p.face[0], p.face[1], p.face[2], p.face[2]); this.lips(p.mouth, this.mouth); x.globalAlpha = a; }
     if (this.lid > 0) p.eyes.forEach((e, i) => this.eyelid(e, p.lid[i]));
-    if (p.hand) { const a = t - this.waveT, r = a < 2.6 && live ? Math.sin(a * 9.5) * 9 * Math.min(1, a * 4) * Math.min(1, (2.6 - a) * 2.5) : 0; x.save(); x.translate(p.hand.px, p.hand.py); x.rotate(r * Math.PI / 180); x.drawImage(im[2], p.hand.x - p.hand.px, p.hand.y - p.hand.py); x.restore(); if (live && a > 9) this.waveT = t; }
+    if (p.hand && hand > 0) { const a = t - this.waveT, r = a < 2.6 && live ? Math.sin(a * 9.5) * 9 * Math.min(1, a * 4) * Math.min(1, (2.6 - a) * 2.5) : 0; x.save(); x.translate(p.hand.px, p.hand.py); x.translate(-60 * (1 - hand), 470 * (1 - hand)); x.rotate((r - 26 * (1 - hand)) * Math.PI / 180); x.drawImage(im[2], p.hand.x - p.hand.px, p.hand.y - p.hand.py); x.restore(); if (live && a > 9) this.waveT = t; }
     if (name == 'phone' && this.screen) this.device();
     x.restore();
   }
@@ -87,13 +98,40 @@ class AvatarScene {
   device() { // the screen she holds
     const x = this.x; x.save(); x.translate(852, 450); x.rotate(-6.5 * Math.PI / 180); x.fillStyle = '#050506'; x.fillRect(-205, -125, 410, 250); x.fillStyle = '#f0eeea'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '400 50px "Geist Mono",monospace'; this.screen.forEach((l, i) => x.fillText(l, 0, (i - (this.screen.length - 1) / 2) * 68)); x.restore();
   }
-  stride(t, T) { // front-on walk towards the visitor, 24 drawn frames
-    const x = this.x, a = t - this.walkT, dur = 2.7, k = Math.min(1, a / dur), n = Math.floor(a * 22) % 24, W = 288, H = 633, e = k * k * (3 - 2 * k), full = this.h * 1.02, s = (full * (.36 + .6 * e)) / H, foot = this.h * (.66 + .4 * e), out = Math.min(1, Math.max(0, (a - dur) / .3));
-    if (k == 1 && this.arrived) { this.arrived(); this.arrived = null; }
-    x.globalAlpha = Math.min(1, a * 3) * (1 - out); x.fillStyle = '#0008'; x.beginPath(); x.ellipse(T.x, foot - 14 * s, 74 * s, 9 * s, 0, 0, 7); x.fill();
-    x.drawImage(this.sheet, n % 6 * W, Math.floor(n / 6) * H, W, H, T.x - W * s / 2, foot - H * s, W * s, H * s);
-    if (out && this.pose) { this.fade = 1; this.figure(this.pose, t, out, (1 - out) * 26, 0); } if (out == 1) { this.walkT = null; this.last = t; }
-    x.globalAlpha = 1;
+  // One continuous move: she walks up, comes to rest, then the view closes in on her face.
+  // Both drawings are pinned to the same eyes and glasses all the way, so the change between them does not show.
+  stride(t, T) {
+    const S = WalkSheet, C = WalkTiming, L = this.lane(this.w, this.h), size = (L.foot - L.top) / (S.foot - S.top), a = t - this.walkT;
+    // steady speed, easing to a stop over the last quarter; size follows from distance, as it would for a camera
+    const u = Math.min(1, a / C.walk), b = .74, v = 2 / (1 + b), p = u < b ? v * u : 1 - v * (1 - u) ** 2 / (2 * (1 - b)), s = size / (1 / C.from - (1 / C.from - 1) * p);
+    const f = ((p - 1) * C.strides * S.n + 10 + S.n * 9) % S.n, level = L.foot - (S.foot - S.top) * size * .62, foot = level + (L.foot - level) * s / size;
+    const sway = S.sway[Math.floor(f)], next = S.sway[Math.ceil(f) % S.n], m = f % 1, ox = sway[0] + (next[0] - sway[0]) * m, oy = sway[1] + (next[1] - sway[1]) * m;
+    const rest = Math.max(0, a - C.walk), calmDown = Math.sin(Math.min(1, rest / .5) * Math.PI) * 2.2 * size; // a small give as she stops
+    let F = { x: L.x + ox * s, y: foot - (S.foot - S.eye[1] - oy) * s + calmDown, g: S.g * s };
+    if (!this.push && this.pose && (rest > C.settle || this.rush)) { this.push = { t, F, f, foot }; this.rush = false; this.nextBlink = t + C.close + C.hand + .5; }
+    if (!this.push) { this.walker(F, f, Math.min(1, a * 3.2), foot, 1); return; }
+    const P = this.push, q = Math.min(1, (t - P.t) / C.close), e = q * q * q * (q * (q * 6 - 15) + 10), p0 = AvatarExpressions[this.pose], over = z => { z = Math.min(1, Math.max(0, z)); return z * z * (3 - 2 * z); };
+    const end = Math.max(T.y, Math.min(T.floor, this.h) - (p0.h - (p0.eyes[0][1] + p0.eyes[1][1]) / 2) * T.g / p0.g + 1);
+    F = { g: P.F.g * (T.g / P.F.g) ** e, floor: T.floor }; const w = (F.g - P.F.g) / (T.g - P.F.g || 1); F.x = P.F.x + (T.x - P.F.x) * w; F.y = P.F.y + (end - P.F.y) * w;
+    const hand = over((t - P.t - C.close * .72) / C.hand), cut = (p0.h - (p0.eyes[0][1] + p0.eyes[1][1]) / 2) / p0.g * F.g / (T.floor - F.y); // above 1 once the lower edge of the close-up has passed the floor line
+    const body = 1 - over((cut - 1.1) / .13), full = over((cut - 1) / .1);
+    if (body > 0) this.walker(F, P.f, body, P.foot, 1 - over(q * 4));
+    if (full < 1) this.bust(F, over((q - .16) / .3)); if (full > 0) this.figure(this.pose, t, full, 0, 0, F, 1 - (1 - hand) ** 2);
+    this.trim(T.floor, T.soft * over(q * 1.6));
+    if (hand > .35 && this.arrived) { this.arrived(); this.arrived = null; }
+    if (q == 1 && hand == 1) { this.walkT = this.push = null; this.at = { ...T }; this.fade = 1; this.prev = null; this.last = t; }
+  }
+  // head and collar of the close-up, melting into the shirt she walked in with
+  bust(F, alpha) {
+    const p = AvatarExpressions[this.pose], s = F.g / p.g, fx = (p.eyes[0][0] + p.eyes[1][0]) / 2, fy = (p.eyes[0][1] + p.eyes[1][1]) / 2;
+    if (!this.soft) { const c = this.soft = document.createElement('canvas'), y = c.getContext('2d'); c.width = p.w; c.height = p.h; y.drawImage(this.imgs[this.pose][0], 0, 0); y.globalCompositeOperation = 'destination-out'; const cutAway = (x0, y0, x1, y1) => { const g = y.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#0000'); g.addColorStop(1, '#000'); y.fillStyle = g; y.fillRect(0, 700, p.w, p.h); }; cutAway(0, 735, 0, 815); cutAway(660, 735, 735, 770); cutAway(300, 730, 232, 760); }
+    this.x.globalAlpha = alpha; this.x.drawImage(this.soft, F.x - fx * s, F.y - fy * s, p.w * s, p.h * s); this.x.globalAlpha = 1;
+  }
+  walker(F, f, alpha, foot, shadow) {
+    const { x } = this, S = WalkSheet, s = F.g / S.g, i = Math.floor(f), m = f - i, sw = S.sway[i], nx = S.sway[(i + 1) % S.n], ox = sw[0] + (nx[0] - sw[0]) * m, oy = sw[1] + (nx[1] - sw[1]) * m, X = F.x - (S.eye[0] + ox) * s, Y = F.y - (S.eye[1] + oy) * s;
+    const cell = n => x.drawImage(this.sheet, n % 6 * S.w, Math.floor(n / 6) * S.h, S.w, S.h, X, Y, S.w * s, S.h * s);
+    if (shadow > 0) { x.globalAlpha = alpha * shadow * .5; x.fillStyle = '#000'; x.beginPath(); x.ellipse(X + 144 * s, foot - 5 * s, 78 * s, 9 * s, 0, 0, 7); x.fill(); }
+    x.globalAlpha = alpha; cell(i); if (m > .02) { x.globalAlpha = alpha * m; cell((i + 1) % S.n); } x.globalAlpha = 1;
   }
 }
 
@@ -106,6 +144,6 @@ class AvatarController {
   settle(ms, k) { setTimeout(() => k == this.token && this.state != 'speaking' && this.set('idle'), ms); }
   present(pose) { this.home = pose; if (this.state == 'looking') return; const k = ++this.token; this.scene.walkT = null; this.set('presenting'); this.scene.show(pose); this.settle(1200, k); }
   turn(dir) { const k = ++this.token; this.scene.walkT = null; this.set('looking'); this.scene.show(dir > 0 ? 'right' : 'left'); setTimeout(() => { if (k != this.token) return; this.set('idle'); this.scene.show(this.home); }, 820); }
-  speak(mouth) { this.token++; this.scene.walkT = null; this.scene.show(this.home); this.scene.voice = mouth; this.set('speaking'); }
+  speak(mouth) { this.token++; this.scene.hurry(); this.scene.show(this.home); this.scene.voice = mouth; this.set('speaking'); }
   hush() { this.scene.voice = null; if (this.state == 'speaking') this.set('idle'); }
 }
