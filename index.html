@@ -31,7 +31,7 @@ nav.hid{opacity:0;visibility:hidden}nav{transition:opacity .25s,visibility .25s}
 #mode{min-height:34px;padding:0 12px;border:1px solid var(--rule);border-radius:6px;background:none;color:var(--ink);font:500 14px Geist,sans-serif;cursor:pointer}
 @media(max-width:560px){nav{gap:0 14px;font-size:14px;flex-wrap:wrap}nav a:first-child{width:100%;margin:0}nav #mode{margin-left:auto}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><link rel="stylesheet" href="cases.css"></head><body>
+</style></head><body>
 
 <style>
 .stage{position:relative;height:100vh;height:100svh;min-height:560px;max-height:1100px;overflow:hidden}
@@ -90,11 +90,11 @@ button.dev{appearance:none;font:inherit;padding:8px 14px;cursor:pointer;width:mi
  </div></div>
 
 <style>
-.show{position:relative;height:530vh}.pin{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;overflow:hidden}
+.show{position:relative;height:400vh}.pin{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;overflow:hidden}
 .sh{position:absolute;inset:0;will-change:transform;visibility:hidden}
 .br{position:absolute;left:14%;top:16.5%;width:45%;border-radius:10px;overflow:hidden;background:#24272b}.bar{height:clamp(28px,2.6vw,46px);display:flex;align-items:center;justify-content:center;position:relative;font:400 clamp(11px,.8vw,14px) var(--mono);color:#e4e2de}.bar i{position:absolute;left:16px;width:9px;height:9px;border-radius:50%;background:#54575c;box-shadow:17px 0 #54575c,34px 0 #54575c}.br img{width:100%;aspect-ratio:1.6;object-fit:cover;object-position:top}
 .ph{position:absolute;left:54.6%;top:37%;width:12%;border:max(5px,.45vw) solid #0c0c0d;outline:2px solid #6a6c70;border-radius:clamp(18px,2vw,34px);overflow:hidden;background:#0c0c0d;will-change:transform}.ph img{width:100%;aspect-ratio:.47;object-fit:cover;object-position:top;border-radius:clamp(12px,1.5vw,26px)}
-.sx{position:absolute;z-index:3;left:69.6%;right:var(--pad);top:16%}.sx h2{font-size:clamp(28px,2.4vw,46px);font-weight:300;line-height:1.12}.sx b{display:block;font-weight:500;margin-top:14px}.sx p{color:var(--mid);max-width:23em}.sx a{margin-top:18px}.sx .txt p{margin-top:14px;font-size:17px}
+.sx{position:absolute;z-index:3;left:69.6%;right:var(--pad);top:16%}.sx h2{font-size:clamp(28px,2.4vw,46px);font-weight:300;line-height:1.12}.sx b{display:block;font-weight:500;margin-top:14px}.sx p{color:var(--mid);max-width:23em}.sx a{display:inline-flex;min-height:44px;align-items:center}
 .idx{position:absolute;z-index:3;left:69.6%;bottom:6%}.idx button{display:block;min-height:32px;padding:0;border:0;background:none;font:400 16px Geist,sans-serif;color:var(--dim);cursor:pointer;transition:color .3s}.idx button[aria-pressed=true]{color:var(--ink)}
 .more{padding:clamp(60px,12vh,130px) var(--pad) 40px}.more h2{font-size:clamp(34px,4.6vw,84px);font-weight:300;line-height:1.05}
 .zoom{position:relative;height:270vh}.gr{position:absolute;left:50%;top:50%;width:var(--gw);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6vw;transform-origin:50% 50%;--gw:calc(100vw - 2*var(--pad));will-change:transform}.gr>div{display:grid;gap:14px;align-content:center}.gr figure{margin:0}.gr img{width:100%;aspect-ratio:1.56;object-fit:cover;object-position:top;border-radius:8px}.gr figcaption{display:flex;justify-content:space-between;gap:8px;margin-top:9px;font-size:14px;font-weight:500;opacity:var(--cap,0)}.gr figcaption span{color:var(--mid);font-weight:400}
@@ -145,7 +145,11 @@ button.dev{appearance:none;font:inherit;padding:8px 14px;cursor:pointer;width:mi
 #tip{position:fixed;z-index:20;left:0;top:0;width:190px;height:236px;border-radius:10px;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .25s}#tip.on{opacity:1}#tip img{width:100%;height:100%;object-fit:cover}
 details{transition:opacity .3s}.rs summary{list-style:none;cursor:pointer}.rs summary::-webkit-details-marker{display:none}.rs details p{margin:0 0 22px 12.2%;max-width:38em;color:var(--mid);font-size:17px}.rs details p+p{color:var(--ink)}@media(max-width:820px){.case{grid-template-columns:minmax(0,1fr)}.rs details p{margin-left:0}}
 </style>
-<section class="view" id="v-cases"><div id="cases"></div></section>
+<section class="view" id="v-cases">
+ <div class="top" data-in><h1 class="m"><span class="ln"><span>The projects in detail</span></span></h1></div>
+ <div id="cases"></div>
+ <div class="gap"></div><div data-foot></div>
+</section>
 
 <style>
 #v-contact{min-height:100vh;min-height:100svh;overflow:hidden}
@@ -174,9 +178,8 @@ details{transition:opacity .3s}.rs summary{list-style:none;cursor:pointer}.rs su
  <p class="bub" id="bub" aria-live="polite"></p>
 </section>
 </main>
-<div id="guide" aria-hidden="true"><canvas></canvas></div><div id="rail" role="group" aria-label="Chapters"></div>
 
-<script src="voices.js"></script><script src="avatar.js"></script><script src="story.js"></script><script src="cases.js"></script>
+<script src="voices.js"></script><script src="avatar.js"></script><script src="story.js"></script>
 <script>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,mouse=matchMedia('(hover:hover)').matches;
 const MAIL='hanaabdulla12345@gmail.com',LI='https://www.linkedin.com/in/hana--abdulla/';
@@ -195,10 +198,9 @@ const P=[
   p:'A website for a spice sourcing company in Kochi. I worked on it from competitor research through to launch.',d:[['Research','Studied competitors, including global players such as Cargill'],['Structure','Origin, quality, market intelligence and global reach'],['Buyers','Six customer types, from food manufacturers to private-label brands'],['Delivery','Website development, deployment on Vercel, domain and DNS']],url:'https://www.merchantora.in',go:'Visit merchantora.in'},
  {id:'kerala-grocery',n:'Kerala Grocery',addr:'keralagrocery.in',img:'k-home.jpg',cimg:'kerala-grocery.jpg',ph:'k-phone.jpg',pos:'0% 0%',alt:'Kerala Grocery home screen in Malayalam',b:'Shopping list for Kerala homes',g:'My own product, live and free',
   p:'A grocery list app for Kerala households, in Malayalam and English. It is live, free and needs no sign-up.',d:[['Items','305+ with photos and usual quantities'],['Offline','Works without a connection'],['Sharing','Sends the list through WhatsApp'],['AI help','Turns a dish, a recipe or a YouTube link into a list, including from Claude and ChatGPT']],url:'https://keralagrocery.in',go:'Visit keralagrocery.in'},
- {id:'drape',n:'Drape by Arathi',addr:'demo data',img:'d-dash.webp',ph:'d-phone.webp',pos:'0% 0%',alt:'Dashboard of the Drape by Arathi booking system, with demo data'},
- {id:'healthcare',n:'Healthcare Operations',addr:'practice data',img:board,cimg:dots,ph:board2,pos:'50% 50%',alt:'Dot chart: out of 1,000 dots, 10 mark duplicate records and 2 mark negative bills',b:'Self-directed analytics project',g:'SQL Server and Python, in progress',
+ {id:'healthcare',n:'Healthcare Operations',addr:'healthcare-analytics.sql',img:board,cimg:dots,ph:board2,pos:'50% 50%',alt:'Dot chart: out of 1,000 dots, 10 mark duplicate records and 2 mark negative bills',b:'Self-directed analytics project',g:'SQL Server and Python, in progress',
   p:'Healthcare Business Operations & Financial Performance Analytics: a self-directed project on a practice dataset of 55,500 records.',d:[['Checked','534 exact duplicate rows (white dots) and 108 negative bills (red dots)'],['SQL','Data cleaning and analysis in SQL Server'],['Python','Exploratory analysis, statistical tests and charts'],['Next','A Power BI dashboard']]}];
-const G=[[['k-ai.jpg','AI list builder','Kerala Grocery'],['m-about.jpg','Company story','Merchantora'],[dots,'Record check','Healthcare']],[['m-products.jpg','Product range','Merchantora'],['d-enq.webp','Enquiries','Drape by Arathi'],[board,'Data quality','Healthcare']],[['k-home.jpg','Home screen','Kerala Grocery'],['m-markets.jpg','Markets','Merchantora'],['merchantora.jpg','Home page','Merchantora']]];
+const G=[[['k-ai.jpg','AI list builder','Kerala Grocery'],['m-about.jpg','Company story','Merchantora'],[dots,'Record check','Healthcare']],[['m-products.jpg','Product range','Merchantora'],['m-solutions.jpg','Solutions','Merchantora'],[board,'Data quality','Healthcare']],[['k-home.jpg','Home screen','Kerala Grocery'],['m-markets.jpg','Markets','Merchantora'],['merchantora.jpg','Home page','Merchantora']]];
 // glass-look pictures that open inside the words
 const gl=(id,b,c1='#dbe7f5',c2='#7fa3cf')=>`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${id}" x2="1" y2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><linearGradient id="h${id}" y2="1"><stop stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3d6da8" stop-opacity=".55"/></linearGradient></defs><rect width="160" height="100" fill="url(#g${id})"/><g fill="url(#h${id})" stroke="#fff" stroke-opacity=".8">${b}</g></svg>`;
 // [first part, second part, tools, what I do, picture]
@@ -225,7 +227,7 @@ const SC=[
  {name:'Ideas to implementation',pose:'point',long:1,h:'From ideas to implementation, I enjoy making things work better.',p:'Merchantora went from competitor research to a live website. Kerala Grocery is my own product, and people can use it today.'},
  area(2,{pose:'tech',small:'point',mini:mini.tech}),area(0,{pose:'ba',small:'data',mini:mini.ba}),area(1,{pose:'data',mini:mini.data}),area(3,{pose:'arms',mini:mini.ops}),area(5,{pose:'point',mini:mini.loop}),
  {name:'Projects',pose:'arms',h:"A few things I've worked on.",cards:1}];
-$('#scs').innerHTML=SC.map(c=>`<div class="sc${c.long?' long':''}" data-pose="${c.pose}" ${c.small?`data-small="${c.small}"`:''} data-name="${c.name}">${c.mini||''}${c.title?`<h2 class="m wt" aria-label="${c.name}"><span>${c.title[0]}</span><span class="pic">${c.title[4].replace(/(id="|#)([gh])(\d)/g,'$1s$2$3')}</span><span>${c.title[1]}</span></h2>`:`<h2 class="m">${c.h.split(' ').map((q,j)=>`<span class="wm" style="--i:${j}"><span>${q}</span></span>`).join(' ')}</h2>`}${c.tl?`<p class="tl">${c.tl}</p>`:''}${c.p?`<p class="p">${c.p}</p>`:''}${c.cards?`<div class="cards">${['merchantora','drape','healthcare'].map(k=>P.findIndex(p=>p.id==k)).map(i=>`<a href="#${P[i].id}"><img src="${P[i].img}" alt="">${P[i].n}</a>`).join('')}</div>`:''}</div>`).join('');
+$('#scs').innerHTML=SC.map(c=>`<div class="sc${c.long?' long':''}" data-pose="${c.pose}" ${c.small?`data-small="${c.small}"`:''} data-name="${c.name}">${c.mini||''}${c.title?`<h2 class="m wt" aria-label="${c.name}"><span>${c.title[0]}</span><span class="pic">${c.title[4].replace(/(id="|#)([gh])(\d)/g,'$1s$2$3')}</span><span>${c.title[1]}</span></h2>`:`<h2 class="m">${c.h.split(' ').map((q,j)=>`<span class="wm" style="--i:${j}"><span>${q}</span></span>`).join(' ')}</h2>`}${c.tl?`<p class="tl">${c.tl}</p>`:''}${c.p?`<p class="p">${c.p}</p>`:''}${c.cards?`<div class="cards">${[2,0,1].map(i=>`<a href="#${P[i].id}"><img src="${P[i].img}" alt="">${P[i].n}</a>`).join('')}</div>`:''}</div>`).join('');
 const S5=[['Frame','Frame the problem','Understand what is being asked and define the objective.'],['Structure','Break it down','Split the problem into clear areas that do not overlap.'],['Analyse','Find the evidence','Use data, research, market evidence and what stakeholders say.'],['Synthesise','Find what matters','Pick out the few insights that change the decision.'],['Recommend','Make the call','Turn those insights into practical actions.']];
 const A=[
  {n:'Bumble',t:'Independent analysis',line:'The issue may be positioning more than execution. A better funnel only keeps people who already chose Bumble.',sub:'Why has it struggled despite steady product investment? I looked at the post-signup funnel, the business model and what sets the brand apart.',
@@ -239,7 +241,7 @@ const R={
  edu:[['2026 to 2028','MBA, in progress','Business Administration and Management','Amrita Vishwa Vidyapeetham'],['2020 to 2024','BTech','Information Technology, CGPA 8.5','CUSAT'],['Certificate','Azure AI Essentials','Professional Certificate','Microsoft and LinkedIn'],['Certificate','Data for Decision Makers','Job simulation','BCG'],['Certificate','Project Management','Skills for Leaders',''],['Certificate','Leadership Communications','Improving Your Leadership Communications',''],['Certificate','Strategic Decisions','Removing Noise and Bias from Strategic Decision-Making','']]};
 const row=([y,t,c,o],tag='div')=>`<${tag} class="row"><span class="y">${y}</span><span class="t">${t}</span><span class="c">${c}</span><span class="o">${o}</span></${tag}>`;
 $$('[data-rows]').forEach(e=>e.innerHTML=R[e.dataset.rows].map(r=>r[4]?`<details>${row(r,'summary')}<ul>${r[4].map(x=>`<li>${x}</li>`).join('')}</ul></details>`:row(r)).join(''));
-P.sort((a,b)=>STUDIES.findIndex(s=>s.id==a.id)-STUDIES.findIndex(s=>s.id==b.id));
+$('#cases').innerHTML=P.map(p=>`<article class="case" id="${p.id}"><img src="${p.cimg||p.img}" alt="${p.alt}" style="object-position:${p.pos}"><div><h2 class="m">${p.n}</h2><p class="p">${p.p}</p><dl>${p.d.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${p.url?`<a class="btn" href="${p.url}">${p.go}</a>`:''}</div></article>`).join('');
 $('#shs').innerHTML=P.map(p=>`<div class="sh"><div class="br"><div class="bar"><i></i><span></span></div><img src="${p.img}" alt="${p.alt}"></div><div class="ph"><img src="${p.ph}" alt=""></div></div>`).join('');
 $('#idx').innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${p.n}</button>`).join('');
 $('#gr').innerHTML=G.map(c=>`<div>${c.map(([s,a,b])=>`<figure><img src="${s}" alt="${b}: ${a}"><figcaption>${a}<span>${b}</span></figcaption></figure>`).join('')}</div>`).join('');
@@ -290,7 +292,7 @@ function frame(t){
 // ---- scroll scenes on the home page ----
 const home=$('#v-home'),show=$('#work'),sh=$$('.sh').map((e,i)=>({e,ph:$('.ph',e),u:$('.bar span',e),a:P[i].addr})),sx=$('#sx'),idx=$('#idx'),zoom=$('#zoom'),gr=$('#gr'),hill=$('#hill'),trk=$('#trk');
 const smooth=v=>{v=clamp(v,0,1);return v*v*(3-2*v)};let act=-1,geo=null;
-const setP=i=>{if(i==act)return;act=i;const p=P[i],st=STUDIES.find(s=>s.id==p.id);sx.innerHTML=`<p class="lab">${p.n}</p><h2 class="m"><span class="ln"><span>${st.h}</span></span></h2><div class="txt sw"><p>${st.q}</p><a class="btn" href="#${p.id}">Open the story</a></div>`;const l=$('.ln',sx);void l.offsetWidth;l.classList.add('in');$$('button',idx).forEach((b,j)=>b.setAttribute('aria-pressed',i==j))};setP(0);
+const setP=i=>{if(i==act)return;act=i;const p=P[i];sx.innerHTML=`<h2 class="m"><span class="ln"><span>${p.n}</span></span></h2><div class="txt sw"><b>${p.b}</b><p>${p.g}</p><a href="#${p.id}">Read the case</a></div>`;const l=$('.ln',sx);void l.offsetWidth;l.classList.add('in');$$('button',idx).forEach((b,j)=>b.setAttribute('aria-pressed',i==j))};setP(0);
 idx.addEventListener('click',e=>{const b=e.target.closest('button');if(b)scrollTo({top:show.offsetTop+(show.offsetHeight-innerHeight)*b.dataset.i/(P.length-1),behavior:calm?'auto':'smooth'})});
 function lay(){ // the winding line, rebuilt for the current width
  const w=trk.clientWidth,S=Math.max(400,w*.28),y1=Math.max(200,w*.15),l=w*(w<820?.05:.075),r=w-l,xy=S5.map((_,i)=>[i%2?r:l,y1+i*S]),ex=w*(w<820?.5:.52),ey=xy[4][1]+S*.7;
@@ -313,18 +315,17 @@ function scenes(){const V=innerHeight;let r=show.getBoundingClientRect();
 const navEl=$('#nav');
 
 // ---- pages ----
-const spots={work:show,skills:{getBoundingClientRect:()=>({top:tale.top(6)-scrollY})},about:$('#about')},nav=$('#nav');let now='home',shown=null;const study=new CaseStudy($('#cases'),$('#rail'),new Guide($('#guide')),calm);
-function route(first){const h=location.hash.slice(1),v=h=='contact'?h:P.some(p=>p.id==h)?'cases':'home',el=$('#v-'+v),change=v!=now||first||(v=='cases'&&h!=shown);
- if(v=='cases'){if(h!=shown){shown=h;if(now!='cases')study.open(h)}}else if(shown){shown=null;study.close()}
+const spots={work:show,skills:{getBoundingClientRect:()=>({top:tale.top(6)-scrollY})},about:$('#about')},nav=$('#nav');let now='home';
+function route(first){const h=location.hash.slice(1),v=h=='contact'?h:P.some(p=>p.id==h)?'cases':'home',el=$('#v-'+v),change=v!=now||first;
  if(change){const old=$('#v-'+now),y=scrollY;
-  if(now==v&&!first){if(v=='cases'){study.open(h)}}else if(!first&&!calm){old.classList.remove('on');old.classList.add('out');old.scrollTop=y;setTimeout(()=>{old.classList.remove('out');old.scrollTop=0;$$('[data-in]',old).concat(old).forEach(e=>e.classList.remove('in'))},640)}else old.classList.remove('on');
+  if(!first&&!calm){old.classList.remove('on');old.classList.add('out');old.scrollTop=y;setTimeout(()=>{old.classList.remove('out');old.scrollTop=0;$$('[data-in]',old).concat(old).forEach(e=>e.classList.remove('in'))},640)}else old.classList.remove('on');
   el.classList.remove('out');$$('[data-in]',el).concat(el).forEach(e=>e.classList.remove('in'));el.classList.add('on');now=v;scrollTo(0,0);if(v=='home')tale.read();
   voice.stop();if(v=='contact'){greeter.pose=null;greeter.want=null;host.present('wave');setTimeout(()=>greeter.wave(),1300)}
   if(!first){nav.classList.remove('re','hid');void nav.offsetWidth;nav.classList.add('re')}
   $$('[data-in]',el).concat(el.matches('[data-in]')?[el]:[]).forEach(e=>{seen.unobserve(e);setTimeout(()=>seen.observe(e),first?60:260)})}
- if(v!='home')nav.classList.remove('hid');const sd=STUDIES.find(x=>x.id==h);document.title=sd?`${sd.n} | Hana Abdulla`:'Hana Abdulla | Business Analyst';if(v=='cases')study.fitDots(),study.ask();
+ if(v!='home')nav.classList.remove('hid');
  $$('a',nav).forEach((a,i)=>i&&(a.hash=='#'+(v=='cases'?'work':h)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')));
- const go=change||calm?'auto':'smooth';if(v=='cases')scrollTo({top:0,behavior:go});else if(spots[h])scrollTo({top:spots[h].getBoundingClientRect().top+scrollY+(h=='work'?2:0),behavior:go});else if(!change)scrollTo({top:0,behavior:go})}
+ const go=change||calm?'auto':'smooth';if(v=='cases')document.getElementById(h).scrollIntoView({behavior:go,block:'center'});else if(spots[h])scrollTo({top:spots[h].getBoundingClientRect().top+scrollY+(h=='work'?2:0),behavior:go});else if(!change)scrollTo({top:0,behavior:go})}
 addEventListener('hashchange',()=>route());
 // a link to the section you already opened should still scroll there
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash==location.hash)route()});
